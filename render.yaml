@@ -2,14 +2,12 @@ services:
   - type: web
     name: healthy-habits-app
     runtime: node
-    buildCommand: ""
+    plan: free
+    buildCommand: "npm install"
     startCommand: "node server.js"
+    healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
       - key: PORT
         value: 10000
-    disk:
-      name: healthy-habits-data
-      mountPath: /opt/render/project/src/data
-      sizeGB: 1

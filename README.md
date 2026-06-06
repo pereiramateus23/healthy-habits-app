@@ -98,7 +98,7 @@ docker run -p 3000:3000 -v healthy-habits-data:/app/data healthy-habits-app
 
 O arquivo `render.yaml` ja esta incluido. Em um deploy via GitHub, crie um Blueprint no Render apontando para este repositorio.
 
-Importante: o app usa banco persistente em `data/healthy-habits-db.json`. Em plataformas com filesystem temporario, configure disco/volume persistente ou migre para PostgreSQL.
+Importante: o Blueprint atual usa `plan: free`, sem disco persistente. No plano gratuito do Render, os dados gravados em arquivo podem ser perdidos quando o servico reinicia, fica inativo ou faz redeploy. Para producao com dados permanentes, use Render Postgres ou um disco persistente pago.
 
 ## Estrutura
 
