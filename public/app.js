@@ -1,3 +1,4 @@
+// Estado global do aplicativo, incluindo autenticação, dados do usuário e registros
 const state = {
   token: localStorage.getItem("healthyHabitsToken") || "",
   user: JSON.parse(localStorage.getItem("healthyHabitsUser") || "null"),
@@ -6,6 +7,7 @@ const state = {
   mode: "login"
 };
 
+// Elementos DOM usados no aplicativo
 const elements = {
   authScreen: document.querySelector("#authScreen"),
   dashboard: document.querySelector("#dashboard"),
@@ -32,16 +34,17 @@ const elements = {
   historyList: document.querySelector("#historyList")
 };
 
+// Configurações para cada métrica, usadas para rótulos e cores no gráfico
 const metricConfig = {
   waterMl: { label: "Agua", suffix: "ml", color: "#2563eb", goalLabel: "Meta de agua" },
   exerciseMinutes: { label: "Exercicio", suffix: "min", color: "#f9735b", goalLabel: "Meta de treino" },
   sleepHours: { label: "Sono", suffix: "h", color: "#7c3aed", goalLabel: "Meta de sono" }
 };
-
+// Retorna a data atual no formato "YYYY-MM-DD"
 function todayISO() {
   return new Date().toISOString().slice(0, 10);
 }
-
+// Formata a data no formato "Seg, 01 Jan"
 function formatDate(date) {
   return new Intl.DateTimeFormat("pt-BR", {
     weekday: "short",
@@ -50,11 +53,13 @@ function formatDate(date) {
   }).format(new Date(`${date}T12:00:00`));
 }
 
+// Define uma mensagem em um elemento, opcionalmente como erro (vermelho)
 function setMessage(element, message, isError = false) {
   element.textContent = message;
   element.style.color = isError ? "#dc2626" : "";
 }
 
+// Função genérica para fazer chamadas à API, incluindo o token de autenticação se disponível
 async function api(path, options = {}) {
   const response = await fetch(path, {
     ...options,
@@ -64,6 +69,7 @@ async function api(path, options = {}) {
       ...(options.headers || {})
     }
   });
+  // Tenta extrair a resposta JSON, mas não falha se não for possível (ex: resposta vazia)
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
@@ -72,14 +78,14 @@ async function api(path, options = {}) {
 
   return data;
 }
-
+// Persiste o token e os dados do usuário no estado e no localStorage
 function persistAuth(token, user) {
   state.token = token;
   state.user = user;
   localStorage.setItem("healthyHabitsToken", token);
   localStorage.setItem("healthyHabitsUser", JSON.stringify(user));
 }
-
+// Limpa os dados de autenticação do estado e do localStorage
 function clearAuth() {
   state.token = "";
   state.user = null;
@@ -87,6 +93,7 @@ function clearAuth() {
   localStorage.removeItem("healthyHabitsUser");
 }
 
+// Alterna entre os modos de login e registro, atualizando a interface conforme necessário
 function switchMode(mode) {
   state.mode = mode;
   document.querySelectorAll(".segment").forEach((button) => {
@@ -96,11 +103,12 @@ function switchMode(mode) {
   elements.authActionText.textContent = mode === "register" ? "Criar conta" : "Entrar";
 }
 
+// Mostra ou oculta o dashboard com base no estado de autenticação
 function showDashboard(show) {
   elements.authScreen.classList.toggle("hidden", show);
   elements.dashboard.classList.toggle("hidden", !show);
 }
-
+// Mostra a view correspondente ao ID fornecido e atualiza as abas ativas
 function showView(id) {
   document.querySelectorAll(".view").forEach((view) => {
     view.classList.toggle("hidden", view.id !== id);
@@ -111,6 +119,7 @@ function showView(id) {
   if (id === "progressView") drawChart();
 }
 
+// Retorna a entrada do dia atual ou uma entrada padrão se não houver registro para hoje
 function getTodayEntry() {
   return state.entries.find((entry) => entry.date === todayISO()) || {
     date: todayISO(),
@@ -122,6 +131,7 @@ function getTodayEntry() {
   };
 }
 
+// Calcula o progresso em relação às metas, retornando uma porcentagem de 0 a 100
 function goalProgress(entry, goals) {
   const parts = [
     Math.min(1, entry.waterMl / goals.waterMl),
@@ -131,6 +141,7 @@ function goalProgress(entry, goals) {
   return Math.round((parts.reduce((sum, value) => sum + value, 0) / parts.length) * 100);
 }
 
+// Preenche o formulário do dia com os dados da entrada atual ou valores padrão
 function fillTodayForm() {
   const entry = getTodayEntry();
   elements.entryDate.value = entry.date;
@@ -142,14 +153,15 @@ function fillTodayForm() {
   updateLiveLabels();
 }
 
+// Atualiza os rótulos e o anel de progresso com base nos valores atuais do formulário e nas metas definidas
 function updateLiveLabels() {
   const values = {
     waterMl: Number(elements.habitForm.waterMl.value || 0),
     exerciseMinutes: Number(elements.habitForm.exerciseMinutes.value || 0),
     sleepHours: Number(elements.habitForm.sleepHours.value || 0)
   };
-  const goals = state.summary?.goals || state.user?.goals || { waterMl: 2500, exerciseMinutes: 30, sleepHours: 8 };
-  const progress = goalProgress(values, goals);
+  const goals = state.summary?.goals || state.user?.goals || { waterMl: 2500, exerciseMinutes: 30, sleepHours: 8 }; //
+  const progress = goalProgress(values, goals); // Calcula o progresso em relação às metas
 
   elements.waterText.textContent = `${values.waterMl} ml`;
   elements.exerciseText.textContent = `${values.exerciseMinutes} min`;
@@ -157,16 +169,17 @@ function updateLiveLabels() {
   elements.scoreRing.style.setProperty("--score", `${progress}%`);
   elements.scoreValue.textContent = `${progress}%`;
 }
-
+// Renderiza o cabeçalho do dashboard, incluindo a saudação personalizada e a data atual
 function renderHeader() {
   elements.greeting.textContent = `Ola, ${state.user?.name?.split(" ")[0] || "voce"}`;
   elements.todayLabel.textContent = formatDate(todayISO());
 }
-
+// Renderiza as métricas de resumo, incluindo a sequência atual, as médias e os valores do formulário de metas
 function renderMetrics() {
   const summary = state.summary;
   if (!summary) return;
 
+  // Atualiza o valor da sequência, usando a forma singular "dia" quando for 1
   elements.streakValue.textContent = `${summary.streak} ${summary.streak === 1 ? "dia" : "dias"}`;
   elements.metricGrid.innerHTML = [
     { key: "waterMl", value: summary.averages.waterMl },
@@ -189,6 +202,7 @@ function renderMetrics() {
   elements.goalsForm.sleepHours.value = summary.goals.sleepHours;
 }
 
+// Desenha o gráfico de progresso para a métrica selecionada, incluindo linhas de grade, pontos de dados e uma linha de meta
 function drawChart() {
   const canvas = elements.chart;
   const ctx = canvas.getContext("2d");
@@ -278,7 +292,7 @@ function drawChart() {
     }
   });
 }
-
+// Renderiza a lista de histórico de entradas, incluindo detalhes e um botão para excluir cada entrada
 function renderHistory() {
   const entries = [...state.entries].reverse();
   elements.historyList.innerHTML = entries.length
@@ -308,6 +322,7 @@ function renderHistory() {
     : `<p class="muted">Nenhum registro encontrado.</p>`;
 }
 
+// Renderiza todas as partes do dashboard, incluindo o cabeçalho, métricas, formulário do dia, histórico e gráfico
 function renderAll() {
   renderHeader();
   renderMetrics();
@@ -315,7 +330,7 @@ function renderAll() {
   renderHistory();
   drawChart();
 }
-
+// Carrega os dados do resumo e das entradas da API e atualiza o estado, depois renderiza o dashboard
 async function loadData() {
   const [summary, entriesData] = await Promise.all([
     api("/api/summary?days=30"),
@@ -325,7 +340,7 @@ async function loadData() {
   state.entries = entriesData.entries;
   renderAll();
 }
-
+// Função de inicialização do aplicativo, que verifica a autenticação e carrega os dados iniciais
 async function boot() {
   switchMode("login");
   elements.todayLabel.textContent = formatDate(todayISO());
@@ -335,7 +350,7 @@ async function boot() {
     showDashboard(false);
     return;
   }
-
+  // Tenta obter os dados do usuário com o token armazenado, e se falhar, limpa a autenticação e mostra a tela de login
   try {
     const { user } = await api("/api/me");
     state.user = user;
@@ -347,7 +362,7 @@ async function boot() {
     showDashboard(false);
   }
 }
-
+// Configura os event listeners para os botões de alternância de modo, abas de visualização, formulários de autenticação, hábitos e metas, e ações de histórico
 document.querySelectorAll(".segment").forEach((button) => {
   button.addEventListener("click", () => switchMode(button.dataset.mode));
 });
