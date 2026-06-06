@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f766e" />
+    <title>Habitos Saudaveis</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="auth-screen" id="authScreen">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="img">
+            <circle cx="32" cy="32" r="30" fill="#ccfbf1" />
+            <path d="M18 35c8-2 12-9 14-17 7 7 15 13 15 24 0 7-6 12-14 12-9 0-15-5-15-19z" fill="#0f766e" />
+            <path d="M25 40c7-1 15-7 20-15" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h1>Habitos Saudaveis</h1>
+        <p class="muted">Acompanhe agua, treino e sono em uma rotina simples.</p>
+
+        <form class="panel auth-form" id="authForm">
+          <div class="segmented" role="tablist" aria-label="Acesso">
+            <button type="button" class="segment active" data-mode="login">Entrar</button>
+            <button type="button" class="segment" data-mode="register">Cadastrar</button>
+          </div>
+
+          <label class="field field-name hidden">
+            <span>Nome</span>
+            <input autocomplete="name" name="name" placeholder="Seu nome" />
+          </label>
+          <label class="field">
+            <span>E-mail</span>
+            <input autocomplete="email" name="email" type="email" value="demo@habitos.app" required />
+          </label>
+          <label class="field">
+            <span>Senha</span>
+            <input autocomplete="current-password" name="password" type="password" value="demo123" minlength="6" required />
+          </label>
+
+          <button class="primary-action" type="submit">
+            <span id="authActionText">Entrar</span>
+          </button>
+          <p class="form-message" id="authMessage" role="status"></p>
+        </form>
+      </section>
+
+      <section class="dashboard hidden" id="dashboard">
+        <header class="topbar">
+          <div>
+            <span class="eyebrow" id="todayLabel">Hoje</span>
+            <h1 id="greeting">Ola</h1>
+          </div>
+          <button class="icon-button" id="logoutButton" type="button" title="Sair" aria-label="Sair">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 7V5a2 2 0 0 1 2-2h7v18h-7a2 2 0 0 1-2-2v-2" />
+              <path d="M15 12H3" />
+              <path d="m6 8-4 4 4 4" />
+            </svg>
+          </button>
+        </header>
+
+        <nav class="tabs" aria-label="Secoes">
+          <button class="tab active" data-view="todayView">Hoje</button>
+          <button class="tab" data-view="progressView">Progresso</button>
+          <button class="tab" data-view="historyView">Historico</button>
+        </nav>
+
+        <section class="view" id="todayView">
+          <div class="score-band">
+            <div>
+              <span class="eyebrow">Sequencia completa</span>
+              <strong id="streakValue">0 dias</strong>
+            </div>
+            <div class="score-ring" id="scoreRing" aria-label="Progresso diario">
+              <span id="scoreValue">0%</span>
+            </div>
+          </div>
+
+          <form class="habit-form" id="habitForm">
+            <input type="hidden" name="date" id="entryDate" />
+
+            <label class="habit-control water">
+              <span class="habit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2s7 8 7 14a7 7 0 0 1-14 0C5 10 12 2 12 2z" /></svg>
+              </span>
+              <span class="habit-copy">
+                <span>Agua</span>
+                <strong id="waterText">0 ml</strong>
+              </span>
+              <input name="waterMl" type="range" min="0" max="5000" step="100" />
+            </label>
+
+            <label class="habit-control move">
+              <span class="habit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m13 4 3 5 5 1" /><path d="m4 20 5-7 5 2 4 5" /><circle cx="8" cy="5" r="3" /></svg>
+              </span>
+              <span class="habit-copy">
+                <span>Exercicio</span>
+                <strong id="exerciseText">0 min</strong>
+              </span>
+              <input name="exerciseMinutes" type="range" min="0" max="180" step="5" />
+            </label>
+
+            <label class="field">
+              <span>Tipo de exercicio</span>
+              <select name="exerciseType">
+                <option>Caminhada</option>
+                <option>Corrida</option>
+                <option>Musculacao</option>
+                <option>Yoga</option>
+                <option>Bicicleta</option>
+                <option>Alongamento</option>
+              </select>
+            </label>
+
+            <label class="habit-control sleep">
+              <span class="habit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" /></svg>
+              </span>
+              <span class="habit-copy">
+                <span>Sono</span>
+                <strong id="sleepText">0 h</strong>
+              </span>
+              <input name="sleepHours" type="range" min="0" max="14" step="0.5" />
+            </label>
+
+            <label class="field">
+              <span>Como voce se sentiu</span>
+              <select name="mood">
+                <option value="leve">Leve</option>
+                <option value="focado">Focado</option>
+                <option value="energico">Energico</option>
+                <option value="tranquilo">Tranquilo</option>
+                <option value="cansado">Cansado</option>
+              </select>
+            </label>
+
+            <button class="primary-action" type="submit">Salvar registro</button>
+            <p class="form-message" id="saveMessage" role="status"></p>
+          </form>
+        </section>
+
+        <section class="view hidden" id="progressView">
+          <div class="metric-grid" id="metricGrid"></div>
+
+          <div class="chart-panel">
+            <div class="section-title">
+              <h2>Ultimos 14 dias</h2>
+              <select id="chartMetric" aria-label="Metrica do grafico">
+                <option value="waterMl">Agua</option>
+                <option value="exerciseMinutes">Exercicio</option>
+                <option value="sleepHours">Sono</option>
+              </select>
+            </div>
+            <canvas id="progressChart" width="680" height="360"></canvas>
+          </div>
+
+          <form class="goals-panel" id="goalsForm">
+            <h2>Metas diarias</h2>
+            <label class="field">
+              <span>Agua em ml</span>
+              <input name="waterMl" type="number" min="1" step="100" />
+            </label>
+            <label class="field">
+              <span>Exercicio em minutos</span>
+              <input name="exerciseMinutes" type="number" min="1" step="5" />
+            </label>
+            <label class="field">
+              <span>Sono em horas</span>
+              <input name="sleepHours" type="number" min="1" step="0.5" />
+            </label>
+            <button class="secondary-action" type="submit">Atualizar metas</button>
+            <p class="form-message" id="goalsMessage" role="status"></p>
+          </form>
+        </section>
+
+        <section class="view hidden" id="historyView">
+          <div class="section-title">
+            <h2>Registros</h2>
+            <button class="icon-button" id="refreshButton" type="button" title="Atualizar" aria-label="Atualizar">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12a9 9 0 0 1-15 6.7" />
+                <path d="M3 12A9 9 0 0 1 18 5.3" />
+                <path d="M18 2v4h-4" />
+                <path d="M6 22v-4h4" />
+              </svg>
+            </button>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,286 @@
+{
+  "meta": {
+    "name": "Healthy Habits DB",
+    "version": 1,
+    "createdAt": "2026-06-06T15:53:37.807Z"
+  },
+  "users": [
+    {
+      "id": "user_demo",
+      "name": "Usuario Demo",
+      "email": "demo@habitos.app",
+      "password": {
+        "salt": "02b15407866614fa74b02e0c",
+        "hash": "ace96957f050cd1c06be1f1c16f55c0c689a3321d3d8f197cbc9f632975b85b0"
+      },
+      "goals": {
+        "waterMl": 2401,
+        "exerciseMinutes": 21,
+        "sleepHours": 6
+      },
+      "createdAt": "2026-06-06T15:53:37.807Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "session_809aef07f524fba0",
+      "token": "57feba80f90fc85a054448689d7032191c922e54b96aa69a",
+      "userId": "user_demo",
+      "createdAt": "2026-06-06T15:57:25.398Z"
+    }
+  ],
+  "entries": [
+    {
+      "id": "entry_b6f65f214a6b6ecd",
+      "userId": "user_demo",
+      "date": "2026-05-17",
+      "waterMl": 1700,
+      "exerciseMinutes": 12,
+      "exerciseType": "Caminhada",
+      "sleepHours": 6.2,
+      "mood": "leve",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_03b37c50e1faeb8c",
+      "userId": "user_demo",
+      "date": "2026-05-18",
+      "waterMl": 1837,
+      "exerciseMinutes": 21,
+      "exerciseType": "Musculacao",
+      "sleepHours": 6.6,
+      "mood": "focado",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_0a55bf74b39ba747",
+      "userId": "user_demo",
+      "date": "2026-05-19",
+      "waterMl": 1974,
+      "exerciseMinutes": 30,
+      "exerciseType": "Yoga",
+      "sleepHours": 6.9,
+      "mood": "energico",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_860a705e91afe729",
+      "userId": "user_demo",
+      "date": "2026-05-20",
+      "waterMl": 2111,
+      "exerciseMinutes": 39,
+      "exerciseType": "Corrida",
+      "sleepHours": 7.3,
+      "mood": "tranquilo",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_05d1d72ebefbcac3",
+      "userId": "user_demo",
+      "date": "2026-05-21",
+      "waterMl": 2248,
+      "exerciseMinutes": 48,
+      "exerciseType": "Caminhada",
+      "sleepHours": 7.7,
+      "mood": "leve",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_a9c881a45111aa8a",
+      "userId": "user_demo",
+      "date": "2026-05-22",
+      "waterMl": 2385,
+      "exerciseMinutes": 57,
+      "exerciseType": "Musculacao",
+      "sleepHours": 8.1,
+      "mood": "focado",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_76e3a8bd8f2b2dd6",
+      "userId": "user_demo",
+      "date": "2026-05-23",
+      "waterMl": 2522,
+      "exerciseMinutes": 18,
+      "exerciseType": "Yoga",
+      "sleepHours": 8.4,
+      "mood": "energico",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_a402821fe3f22b94",
+      "userId": "user_demo",
+      "date": "2026-05-24",
+      "waterMl": 2659,
+      "exerciseMinutes": 27,
+      "exerciseType": "Corrida",
+      "sleepHours": 6.4,
+      "mood": "tranquilo",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_4324dac8a7c7a98a",
+      "userId": "user_demo",
+      "date": "2026-05-25",
+      "waterMl": 2796,
+      "exerciseMinutes": 36,
+      "exerciseType": "Caminhada",
+      "sleepHours": 6.8,
+      "mood": "leve",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_95cfccb7d38f5668",
+      "userId": "user_demo",
+      "date": "2026-05-26",
+      "waterMl": 1733,
+      "exerciseMinutes": 45,
+      "exerciseType": "Musculacao",
+      "sleepHours": 7.1,
+      "mood": "focado",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_4465bf53a6af50ff",
+      "userId": "user_demo",
+      "date": "2026-05-27",
+      "waterMl": 1870,
+      "exerciseMinutes": 54,
+      "exerciseType": "Yoga",
+      "sleepHours": 7.5,
+      "mood": "energico",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_9eeda91401042fa1",
+      "userId": "user_demo",
+      "date": "2026-05-28",
+      "waterMl": 2007,
+      "exerciseMinutes": 15,
+      "exerciseType": "Corrida",
+      "sleepHours": 7.9,
+      "mood": "tranquilo",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_28fd4e4284834b58",
+      "userId": "user_demo",
+      "date": "2026-05-29",
+      "waterMl": 2144,
+      "exerciseMinutes": 24,
+      "exerciseType": "Caminhada",
+      "sleepHours": 8.2,
+      "mood": "leve",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_722d81c5601c1c9b",
+      "userId": "user_demo",
+      "date": "2026-05-30",
+      "waterMl": 2281,
+      "exerciseMinutes": 33,
+      "exerciseType": "Musculacao",
+      "sleepHours": 6.2,
+      "mood": "focado",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_5b84061304c24e01",
+      "userId": "user_demo",
+      "date": "2026-05-31",
+      "waterMl": 2418,
+      "exerciseMinutes": 42,
+      "exerciseType": "Yoga",
+      "sleepHours": 6.6,
+      "mood": "energico",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_b0b14002445fe3a8",
+      "userId": "user_demo",
+      "date": "2026-06-01",
+      "waterMl": 2555,
+      "exerciseMinutes": 51,
+      "exerciseType": "Corrida",
+      "sleepHours": 7,
+      "mood": "tranquilo",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_ce6af6d2fed98246",
+      "userId": "user_demo",
+      "date": "2026-06-02",
+      "waterMl": 2692,
+      "exerciseMinutes": 12,
+      "exerciseType": "Caminhada",
+      "sleepHours": 7.3,
+      "mood": "leve",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_302f13e4281f1209",
+      "userId": "user_demo",
+      "date": "2026-06-03",
+      "waterMl": 2829,
+      "exerciseMinutes": 21,
+      "exerciseType": "Musculacao",
+      "sleepHours": 7.7,
+      "mood": "focado",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_e9cb44bc52ae41f2",
+      "userId": "user_demo",
+      "date": "2026-06-04",
+      "waterMl": 1766,
+      "exerciseMinutes": 30,
+      "exerciseType": "Yoga",
+      "sleepHours": 8.1,
+      "mood": "energico",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_75d14f8280eccc7c",
+      "userId": "user_demo",
+      "date": "2026-06-05",
+      "waterMl": 1903,
+      "exerciseMinutes": 39,
+      "exerciseType": "Corrida",
+      "sleepHours": 8.4,
+      "mood": "tranquilo",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T15:53:37.807Z"
+    },
+    {
+      "id": "entry_2a8a38f2eae07654",
+      "userId": "user_demo",
+      "date": "2026-06-06",
+      "waterMl": 2100,
+      "exerciseMinutes": 45,
+      "exerciseType": "Musculacao",
+      "sleepHours": 6,
+      "mood": "focado",
+      "createdAt": "2026-06-06T15:53:37.807Z",
+      "updatedAt": "2026-06-06T16:19:39.137Z"
+    }
+  ]
+}
