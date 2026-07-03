@@ -9,8 +9,8 @@ const state = {
 
 // Elementos DOM usados no aplicativo
 const elements = {
-  authScreen: document.querySelector("#authScreen"),
-  dashboard: document.querySelector("#dashboard"),
+  authScreen: document.querySelector("#authScreen"), 
+  dashboard: document.querySelector("#dashboard"), 
   authForm: document.querySelector("#authForm"),
   authMessage: document.querySelector("#authMessage"),
   authActionText: document.querySelector("#authActionText"),
@@ -46,7 +46,7 @@ function todayISO() {
 }
 // Formata a data no formato "Seg, 01 Jan"
 function formatDate(date) {
-  return new Intl.DateTimeFormat("pt-BR", {
+  return new Intl.DateTimeFormat("pt-BR", { // Configurações para exibir o dia da semana, dia e mês
     weekday: "short",
     day: "2-digit",
     month: "short"
@@ -236,7 +236,7 @@ function drawChart() {
     const label = Math.round(maxValue - (maxValue / 4) * i);
     ctx.fillText(label, 8, y + 6);
   }
-
+  // Desenha a linha de meta, usando uma linha tracejada e um rótulo "meta" no final
   const goalY = padding.top + chartHeight - (goal / maxValue) * chartHeight;
   ctx.strokeStyle = "#d97706";
   ctx.setLineDash([8, 8]);
@@ -254,7 +254,7 @@ function drawChart() {
     ctx.fillText("Sem registros ainda", padding.left, height / 2);
     return;
   }
-
+  // Calcula a posição dos pontos de dados no gráfico, distribuindo-os uniformemente ao longo do eixo x e escalando o eixo y com base no valor máximo para manter as proporções corretas
   const step = entries.length === 1 ? chartWidth : chartWidth / (entries.length - 1);
   const points = entries.map((entry, index) => ({
     x: padding.left + step * index,
@@ -336,14 +336,14 @@ async function loadData() {
     api("/api/summary?days=30"),
     api("/api/entries")
   ]);
-  state.summary = summary;
-  state.entries = entriesData.entries;
+  state.summary = summary; 
+  state.entries = entriesData.entries; 
   renderAll();
 }
 // Função de inicialização do aplicativo, que verifica a autenticação e carrega os dados iniciais
 async function boot() {
-  switchMode("login");
-  elements.todayLabel.textContent = formatDate(todayISO());
+  switchMode("login"); 
+  elements.todayLabel.textContent = formatDate(todayISO()); 
   elements.entryDate.value = todayISO();
 
   if (!state.token) {
@@ -371,7 +371,7 @@ document.querySelectorAll(".tab").forEach((button) => {
   button.addEventListener("click", () => showView(button.dataset.view));
 });
 
-elements.authForm.addEventListener("submit", async (event) => {
+elements.authForm.addEventListener("submit", async (event) => { 
   event.preventDefault();
   setMessage(elements.authMessage, "Conectando...");
   const form = new FormData(elements.authForm);
@@ -379,7 +379,7 @@ elements.authForm.addEventListener("submit", async (event) => {
   const path = state.mode === "register" ? "/api/users/register" : "/api/users/login";
 
   try {
-    const data = await api(path, {
+    const data = await api(path, { // Envia os dados do formulário como JSON para a API, usando o método POST
       method: "POST",
       body: JSON.stringify(payload)
     });
@@ -398,9 +398,10 @@ elements.habitForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   setMessage(elements.saveMessage, "Salvando...");
   const payload = Object.fromEntries(new FormData(elements.habitForm).entries());
-
+  
+  // Converte os valores numéricos do formulário para números, garantindo que sejam enviados corretamente para a API
   try {
-    await api("/api/entries", {
+    await api("/api/entries", { 
       method: "POST",
       body: JSON.stringify(payload)
     });
@@ -429,7 +430,7 @@ elements.goalsForm.addEventListener("submit", async (event) => {
     setMessage(elements.goalsMessage, error.message, true);
   }
 });
-
+// Adiciona um event listener para o clique na lista de histórico, verificando se o clique foi em um botão de exclusão, e se sim, envia uma requisição para excluir a entrada correspondente e recarrega os dados
 elements.historyList.addEventListener("click", async (event) => {
   const button = event.target.closest("[data-delete]");
   if (!button) return;

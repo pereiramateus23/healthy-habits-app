@@ -147,7 +147,7 @@ function createSession(userId) {
     createdAt: new Date().toISOString()
   };
 
-  db.sessions = db.sessions.filter((item) => item.userId !== userId);
+  db.sessions = db.sessions.filter((item) => item.userId !== userId); 
   db.sessions.push(session);
   writeDatabase(db);
   return token;
@@ -169,7 +169,7 @@ function login({ email, password }) {
     user: publicUser(user)
   };
 }
-
+// Função para encontrar um usuário com base em um token de sessão, verificando se o token é válido e retornando os dados públicos do usuário associado
 function findUserByToken(token) {
   if (!token) return null;
 
@@ -267,20 +267,19 @@ function getSummary(userId, days = 30) {
     },
     { waterMl: 0, exerciseMinutes: 0, sleepHours: 0, days: 0 }
   );
-
+  // Calcula as médias diárias para água, exercício e sono, dividindo os totais pelo número de dias, e arredondando os valores para facilitar a leitura
   const averages = {
     waterMl: totals.days ? Math.round(totals.waterMl / totals.days) : 0,
     exerciseMinutes: totals.days ? Math.round(totals.exerciseMinutes / totals.days) : 0,
     sleepHours: totals.days ? Number((totals.sleepHours / totals.days).toFixed(1)) : 0
   };
-
+  // Calcula a sequência de dias consecutivos, começando do mais recente, em que o usuário atingiu ou superou os objetivos definidos, parando quando encontrar um dia que não atendeu a todos os objetivos
   const streak = [...entries]
     .reverse()
     .reduce(
       (acc, entry) => {
         if (acc.done) return acc;
-        const hitAll =
-          entry.waterMl >= goals.waterMl &&
+        const hitAll = entry.waterMl >= goals.waterMl &&
           entry.exerciseMinutes >= goals.exerciseMinutes &&
           entry.sleepHours >= goals.sleepHours;
         if (!hitAll) return { ...acc, done: true };
