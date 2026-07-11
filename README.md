@@ -47,12 +47,6 @@ npm start
 http://SEU-IP-LOCAL:3000
 ```
 
-Neste computador, o IP detectado foi:
-
-```text
-http://192.168.3.17:3000
-```
-
 Se o celular nao abrir o app, libere o Node.js ou a porta `3000` no Firewall do Windows.
 
 Para instalar como app, abra o endereco no navegador do celular e use:
